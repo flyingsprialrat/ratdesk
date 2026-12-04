@@ -10,6 +10,12 @@ body:
         Thanks for helping shape RatDesk.
         感谢参与 RatDesk 的功能建议与设计。
 
+  - type: markdown
+    attributes:
+      value: |
+        Planning to implement this yourself? Comment `/claim` below before starting.
+        准备亲自实现这个建议？开工前先在下方评论 `/claim` 认领，避免与他人重复劳动。
+
   - type: textarea
     id: problem
     attributes:

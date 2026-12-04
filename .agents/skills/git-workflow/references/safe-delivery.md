@@ -4,7 +4,7 @@
 
 ## 1. 开工前工作区核对与隔离
 
-编辑前先在本地检查现状（原始远端 URL、补丁与未跟踪文件可能含凭据，向对话或 PR 仅输出脱敏结论与 SHA）：
+开工前先完成 Issue 查重与认领（见 [issue-intake.md](issue-intake.md)），再在本地检查现状（原始远端 URL、补丁与未跟踪文件可能含凭据，向对话或 PR 仅输出脱敏结论与 SHA）：
 
 1. 运行 `git status --short --branch`，并分别检查：
    - 已暂存：`git diff --cached --name-status`

@@ -10,6 +10,7 @@
 
 ## 任务路由
 
+- **开始任何会改动仓库的任务前（Issue 查重、新建与认领）**：先读 [git-workflow](.agents/skills/git-workflow/SKILL.md) 的「Issue 先行与认领」
 - **创建、迁移、更新或审查架构决策笔记（`.agents/notes/`）**：先读 [agent-notes](.agents/skills/agent-notes/SKILL.md)
 - **记录、检索、回写缺陷台账或轮次测试索引（`docs/bug-records/`）**：先读 [bug-record](.agents/skills/bug-record/SKILL.md)
 - **提交 PR 前代码自审或独立审查 diff / 分支**：先读 [code-review](.agents/skills/code-review/SKILL.md)
@@ -31,8 +32,9 @@
 - **显式失败处理**：不吞异常、不用异常控制正常业务流；错误需带上下文处理或上抛，对外错误信息可执行且不泄露内部堆栈与敏感值。
 - **敏感信息零入库**：严禁在代码、日志、测试夹具、文档、提交信息中写入真实连接密码、中继密码、私钥/证书、Token、公网/内网真实凭据或隐私数据。
 - **进程与临时资源精准清理**：除非用户明确要求保留，本次任务中启动的任何本地被控端、中继、测试进程与临时目录，必须在任务结束前关闭并确认无残留；遵循 `ratdesk stop` 原则，只停止本次任务自己启动或核验确属 RatDesk 的进程，严禁按 `python.exe` 等通用进程名批量查杀。
+- **Issue 先行与认领**：会改动仓库的任务开工前，先在主仓库 `flyingsprialrat/ratdesk` 查重并显式指定 `--repo`（不落到 fork）：无对应 Issue 须先按 Issue 模板新建并认领，已有 Issue 须确认认领状态；被他人认领且在推进的任务不得开工，先向用户报告。认领以 Issue 评论为准（约定格式 `/claim`）；仅用户在当前任务明确要求跳过时可豁免。审查时 PR 未关联 Issue 或未见认领记录，按 P2 流程缺口报告，不作为阻塞项。
 - **Git 与 PR 授权边界**：
-  - 本仓库采用单主干默认目标分支 `main`（主仓库为 `flyfuckrat/ratdesk`，通过 fork 协作时推送前须核实来源仓与目标仓）。
+  - 本仓库采用单主干默认目标分支 `main`（主仓库为 `flyingsprialrat/ratdesk`，通过 fork 协作时推送前须核实来源仓与目标仓）。
   - 未经用户明确要求，不自动执行 `git commit` 或 `git push`；**新建 PR、重开 PR 或向已有开放 PR 推送新提交前，先向用户确认目标仓库、来源分支、目标分支与操作**。
   - 合并 PR、强推、改写已发布历史、打远程发布 tag 或发布线上 Release 均需另行明确授权。
 - **冲突解决顺序**：用户当前明确请求 > 现行代码与自动化测试体现的约束 > 正式跨端协议契约（`PROTO_VER = 2`）与已落地决策笔记 > 未确认提案。

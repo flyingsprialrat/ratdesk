@@ -6,9 +6,10 @@
 
 > 本仓库采用单主干模式（默认合入 `main`）；通过 fork 贡献时请基于最新 `main` 独立开分支。
 
-- [ ] 目标仓库与分支已确认（默认合入 `flyfuckrat/ratdesk` 的 `main`）
+- [ ] 目标仓库与分支已确认（默认合入 `flyingsprialrat/ratdesk` 的 `main`）
 - [ ] 已与最新目标分支同步（rebase / merge）
 - [ ] 一个 PR 只聚焦一件事
+- [ ] 已关联 Issue 并完成认领（见「关联材料」）
 
 ## 验证
 
@@ -20,7 +21,10 @@
 
 ## 关联材料
 
-- 关联 Issue / 开发计划：`docs/plans/...`（如涉及）
+- 关联 Issue：#<N>（必填；未走 Issue 流程的在此说明原因）
+
+<!-- 合并时自动关闭 Issue：另起一行写纯文本 Closes #<N>，不要放进反引号或代码块，否则 GitHub 不会识别。 -->
+- 开发计划：`docs/plans/...`（如涉及）
 - 决策笔记：`.agents/notes/...`（如涉及架构/协议/安全/流程策略取舍）
 - 缺陷记录：`docs/bug-records/...`（如为缺陷修复）
 - 跨端协议契约：`docs/protocol/...` 与 `PROTO_VER = 2`（如涉及）

@@ -10,6 +10,12 @@ body:
         Thanks for reporting a problem. Please provide minimal reproducible details.
         感谢反馈问题，请尽量提供最小可复现信息（请勿粘贴真实凭据或隐私数据）。
 
+  - type: markdown
+    attributes:
+      value: |
+        Planning to fix this yourself? Comment `/claim` below before starting.
+        准备亲自修复这个问题？开工前先在下方评论 `/claim` 认领，避免与他人重复劳动。
+
   - type: input
     id: version
     attributes:
