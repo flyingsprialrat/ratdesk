@@ -43,3 +43,5 @@ android/.kotlin/
 .coverage.*
 coverage*.xml
 htmlcov/
+# Rust 构建产物
+crates/*/target/

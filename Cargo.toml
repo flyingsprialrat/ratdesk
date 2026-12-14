@@ -39,3 +39,8 @@ ratdesk-proto = { path = "crates/ratdesk-proto" }
 ratdesk-core = { path = "crates/ratdesk-core" }
 ratdesk-net = { path = "crates/ratdesk-net" }
 ratdesk-platform = { path = "crates/ratdesk-platform" }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1

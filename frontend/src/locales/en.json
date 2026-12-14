@@ -182,5 +182,7 @@
   "passwordNotSaved": "Connected; password could not be saved",
   "cancelTransfer": "Cancel & disconnect",
   "confirmCancelTransfer": "Cancel this transfer/test and disconnect? Partial transfers may remain for resuming.",
-  "cancelledSession": "Operation cancelled; disconnected"
+  "cancelledSession": "Operation cancelled; disconnected",
+  "connectHint": "Pick a device and click Connect",
+  "connectedHint": "Connected · open Remote Desktop to start"
 }

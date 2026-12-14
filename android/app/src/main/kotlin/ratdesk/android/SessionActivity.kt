@@ -1207,6 +1207,16 @@ class SessionActivity : AppCompatActivity(), DeskView.Sink, GamepadHandler.Sink 
         if (::netHud.isInitialized) {
             netHud.update(s.rttMs, s.jitterMs, s.rttFail, lastFps.toInt().coerceAtLeast(0),
                 s.paused != null)
+            // 被控端画面比例比手机更宽（如 21:9 显示器）时，画面会铺到屏幕右上角，
+            // HUD 就会压住远端窗口的最小化/关闭键。此时收起 HUD，信息仍可在悬浮菜单里看到。
+            val fr = deskView.frameRectOnScreen()
+            // 只有画面把 HUD 盖住一半以上才隐藏（16:9 画面在 20:9 手机上只压到 HUD 一小条，
+            // 仍应显示；21:9 超宽屏几乎全盖住时才收起）
+            val ovW = minOf(fr.right, netHud.right.toFloat()) - maxOf(fr.left, netHud.left.toFloat())
+            val ovH = minOf(fr.bottom, netHud.bottom.toFloat()) - maxOf(fr.top, netHud.top.toFloat())
+            val covered = if (netHud.width > 0 && netHud.height > 0 && ovW > 0 && ovH > 0)
+                (ovW * ovH) / (netHud.width * netHud.height).toFloat() else 0f
+            netHud.visibility = if (covered > 0.5f) View.GONE else View.VISIBLE
         }
         val rttStr = s.rttMs?.let { "${it.toInt().coerceAtLeast(1)}ms" } ?: "--"
         statusText.text = "${s.w * s.scale}x${s.h * s.scale}  %.1f帧/s  RTT %s%s%s".format(

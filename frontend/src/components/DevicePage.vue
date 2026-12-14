@@ -1,8 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { ChevronRight, Clipboard, ClipboardPaste, Folder, Info, Laptop, Monitor, Network, Search, Terminal, Camera, Zap, X, Edit2, Trash2, RefreshCw } from 'lucide-vue-next'
+import { ChevronRight, Clipboard, ClipboardPaste, Folder, Info, Laptop, Monitor, Network, Search, Terminal, Camera, Zap, X, Edit2, Trash2, RefreshCw, Plug, Unplug } from 'lucide-vue-next'
 import { useMotionValue } from 'motion-v'
-import DockToggle from './DockToggle.vue'
 import SettingSwitch from './SettingSwitch.vue'
 import DeviceEditor from './DeviceEditor.vue'
 import ConnectDialog from './ConnectDialog.vue'
@@ -60,12 +59,19 @@ defineExpose({ openEditor })
       <div class="connection-name">
         <span v-if="selected" class="eyebrow" :title="endpoint(selected)">{{ selected.name }}<span class="endpoint"> · {{ endpoint(selected) }}</span></span>
         <span class="status-text" v-locale-text><Transition name="status-text"><strong :key="statusTitle">{{ t(statusTitle) }}</strong></Transition></span>
+        <span v-if="selected" class="status-hint" v-locale-text>{{ t(isConnected ? 'connectedHint' : 'connectHint') }}</span>
       </div>
       <div class="connection-control">
-        <span v-locale-text class="connect-hint">{{ t(isConnected ? 'disconnect' : 'connect') }}</span>
-        <DockToggle :active="isConnected" :disabled="connectionLocked" :mouse-x="mouseX"
-          :aria-label-override="desktop ? t(isConnected ? 'disconnect' : 'connect') : undefined"
-          :title="desktop && !sessionAvailable ? t('unsupported') : undefined" @toggle="toggleDeviceConnection" />
+        <!-- 主操作做成明确的文字按钮：原来只有一个插头图标，用户很难一眼看出"点这里连接" -->
+        <button class="connect-button" :class="{ connected: isConnected }" type="button"
+          :disabled="connectionLocked"
+          :aria-label="desktop ? t(isConnected ? 'disconnect' : 'connect') : t(isConnected ? 'disconnectMock' : 'connectMock')"
+          :title="desktop && !sessionAvailable ? t('unsupported') : undefined"
+          @click="toggleDeviceConnection">
+          <Unplug v-if="isConnected" :size="16" :stroke-width="1.9" aria-hidden="true" />
+          <Plug v-else :size="16" :stroke-width="1.9" aria-hidden="true" />
+          <span v-locale-text>{{ t(isConnected ? 'disconnect' : 'connect') }}</span>
+        </button>
       </div>
     </div>
     <div v-if="desktop && snapshot.nativeBusy" class="active-notice">
