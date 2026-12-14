@@ -444,3 +444,19 @@ select:disabled { opacity: .45; cursor: default; }
 .remote-dialog::backdrop{opacity:0;transition:opacity 210ms ease,display 260ms allow-discrete,overlay 260ms allow-discrete}
 .remote-dialog[open]::backdrop{opacity:1}
 @starting-style{.remote-dialog[open]{opacity:0;transform:translateY(9px) scale(.985)}.remote-dialog[open]::backdrop{opacity:0}}
+
+/* 连接主按钮：明确的文字 + 图标，不需要悬停才知道是干什么的 */
+.connect-button{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:9px;border:0;background:var(--primary);color:#fff;font-size:13px;font-weight:500;white-space:nowrap;cursor:pointer;transition:background 160ms,transform 120ms,opacity 160ms;flex:none}
+.connect-button:hover:not(:disabled){background:color-mix(in oklab,var(--primary) 86%,#000)}
+.connect-button:active:not(:disabled){transform:scale(.97)}
+.connect-button:disabled{opacity:.45;cursor:not-allowed}
+.connect-button.connected{background:var(--selection);color:var(--foreground)}
+.connect-button.connected:hover:not(:disabled){background:var(--hover)}
+.connect-button svg{flex:none}
+.status-hint{display:block;margin-top:2px;font-size:11px;color:var(--muted);line-height:15px}
+.connection-status{padding:12px 16px}
+.device-list{--device-row-height:52px}
+.setting-group{margin-top:20px}
+.page-header{margin-bottom:18px}
+.workspace{padding-top:22px}
+@media(max-width:520px){.device-list{--device-row-height:50px}.connect-button{height:34px;padding:0 11px;font-size:12px}}

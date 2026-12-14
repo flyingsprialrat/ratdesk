@@ -1,0 +1,13 @@
+[package]
+name = "ratdesk-accel"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+publish = false
+description = "RatDesk 远程桌面每帧热点：差分矩形、矩形提取、写回缓冲（C ABI，供 Python ctypes 调用）"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+flate2 = { workspace = true, features = ["zlib-rs"] }   # zlib-rs 后端：比默认 miniz_oxide 更快更小

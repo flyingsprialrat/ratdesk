@@ -407,6 +407,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "ratdesk-accel"
+version = "0.1.0"
+dependencies = [
+ "flate2",
+]
+
+[[package]]
 name = "ratdesk-core"
 version = "0.1.0"
 dependencies = [

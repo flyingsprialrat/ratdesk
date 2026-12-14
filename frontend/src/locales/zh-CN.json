@@ -182,5 +182,7 @@
   "passwordNotSaved": "已连接，密码未能保存",
   "cancelTransfer": "取消并断开",
   "confirmCancelTransfer": "取消当前传输/测速并断开连接？已传输文件可能保留，之后可续传。",
-  "cancelledSession": "操作已取消，连接已断开"
+  "cancelledSession": "操作已取消，连接已断开",
+  "connectHint": "选好设备后点右侧「连接」",
+  "connectedHint": "已连接 · 点「远程桌面」开始操作"
 }
