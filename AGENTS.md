@@ -66,6 +66,7 @@
 - **Issue 先行与认领**：会改动仓库的任务开工前，先在主仓库 `flyingsprialrat/ratdesk` 查重并显式指定 `--repo`（不落到 fork）：无对应 Issue 须先按 Issue 模板新建并认领，已有 Issue 须确认认领状态；被他人认领且在推进的任务不得开工，先向用户报告。认领以 Issue 评论为准（约定格式 `/claim`）；仅用户在当前任务明确要求跳过时可豁免。审查时 PR 未关联 Issue 或未见认领记录，按 P2 流程缺口报告，不作为阻塞项。
 - **Git 与 PR 授权边界**：
   - 本仓库采用单主干默认目标分支 `main`（主仓库为 `flyingsprialrat/ratdesk`，通过 fork 协作时推送前须核实来源仓与目标仓）。
+  - 主仓库 `main` 分支采用服务端零绕过 Ruleset 门禁（含管理员禁止直推，必须经 PR 同步最新 `main` 并通过 `CI Required Gate`、`Verify Docs Links`、`Verify Agent Notes`）；声明式真源为 [.github/rulesets/main-protection.json](.github/rulesets/main-protection.json)，决策说明见 [main 分支门禁规则集](.agents/notes/implemented/process/2026-12-16-main-branch-protection-ruleset.md)。
   - 未经用户明确要求，不自动执行 `git commit` 或 `git push`；**新建 PR、重开 PR 或向已有开放 PR 推送新提交前，先向用户确认目标仓库、来源分支、目标分支与操作**。
   - 合并 PR、强推、改写已发布历史、打远程发布 tag 或发布线上 Release 均需另行明确授权。
 - **冲突解决顺序**：用户当前明确请求 > 现行代码与自动化测试体现的约束 > 正式跨端协议契约（`PROTO_VER = 2`）与已落地决策笔记 > 未确认提案。
@@ -78,6 +79,7 @@
 | :--- | :--- |
 | 决策笔记（`.agents/notes/`） | `node .agents/skills/agent-notes/scripts/verify-agent-notes.mjs` |
 | 文档与链接（`README.md`、`AGENTS.md`、`.agents/`、`docs/`、`.github/`） | `node .agents/skills/project-docs/scripts/check-docs-links.mjs` |
+| 主干 Ruleset 规范与脚本（`.github/rulesets/`） | `node --test .github/rulesets/apply-main-protection.test.mjs`、`node .github/rulesets/apply-main-protection.mjs --dry-run`（远端漂移核验加 `--check`） |
 | 测试代码稳定性静态扫描（原版支持 TS/Java/Rust/Swift/Go；Python/Kotlin 测试按 `stable-tests` 红线人工自查） | `node .agents/skills/stable-tests/scripts/verify-test-stability.mjs` |
 | PC 端语法检查（`pc/ratdesk.py`、`pc/ui_session.py`） | `python -m py_compile pc/ratdesk.py pc/ui_session.py`（涉及画面/输入/拖拽回归时结合 `RATDESK_AUTOTEST_LOCAL=host:port:pw` 本地自连验证） |
 | PC 端单元测试与覆盖率门禁（`pc/`） | `coverage erase && coverage run -m unittest discover -s pc/tests -v && coverage combine && coverage report --fail-under=85`（无 `coverage` 工具时至少跑 `python -m unittest discover -s pc/tests -v` 并如实标注） |
