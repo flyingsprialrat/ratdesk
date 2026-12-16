@@ -191,3 +191,60 @@ jobs:
 
       - name: Run test stability scanner
         run: node .agents/skills/stable-tests/scripts/verify-test-stability.mjs --all
+
+  ci-gate:
+    # Note: 分支门禁与聚合检查设计见 .agents/notes/implemented/process/2026-12-16-main-branch-protection-ruleset.md
+    name: CI Required Gate
+    if: always()
+    needs:
+      - pc-tests
+      - pc-coverage-gate
+      - android-build-and-test
+      - frontend-tests
+      - diff-coverage-gate
+      - test-stability
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify all required CI jobs succeeded
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          RES_PC_TESTS: ${{ needs.pc-tests.result }}
+          RES_PC_COV: ${{ needs.pc-coverage-gate.result }}
+          RES_ANDROID: ${{ needs.android-build-and-test.result }}
+          RES_FRONTEND: ${{ needs.frontend-tests.result }}
+          RES_DIFF_COV: ${{ needs.diff-coverage-gate.result }}
+          RES_STABILITY: ${{ needs.test-stability.result }}
+        run: |
+          set -euo pipefail
+          failed=0
+
+          check_required() {
+            local label="$1"
+            local result="$2"
+            echo "  - ${label}: ${result}"
+            if [[ "${result}" != "success" ]]; then
+              failed=1
+            fi
+          }
+
+          echo "CI Required Gate summary (event=${EVENT_NAME}):"
+          check_required "pc-tests" "${RES_PC_TESTS}"
+          check_required "pc-coverage-gate" "${RES_PC_COV}"
+          check_required "android-build-and-test" "${RES_ANDROID}"
+          check_required "frontend-tests" "${RES_FRONTEND}"
+          check_required "test-stability" "${RES_STABILITY}"
+
+          if [[ "${EVENT_NAME}" == "pull_request" ]]; then
+            check_required "diff-coverage-gate" "${RES_DIFF_COV}"
+          else
+            echo "  - diff-coverage-gate: ${RES_DIFF_COV} (pull_request only)"
+            if [[ "${RES_DIFF_COV}" != "success" && "${RES_DIFF_COV}" != "skipped" ]]; then
+              failed=1
+            fi
+          fi
+
+          if [[ "${failed}" -ne 0 ]]; then
+            echo "::error::One or more required CI jobs did not succeed."
+            exit 1
+          fi
